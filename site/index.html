@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modernismul în Literatura Română</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f9f7f1;
+            --text-color: #2c2c2c;
+            --accent-color: #8a1c1c;
+            --font-main: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --font-script: 'Pinyon Script', cursive; /* Variabila pentru fontul caligrafic */
+            --menu-bg: #1a1a1a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- MENIU BURGER & SIDEBAR --- */
+        
+        .burger-menu {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 1000;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .burger-menu:hover {
+            background: var(--accent-color);
+        }
+
+        .burger-line {
+            width: 30px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            transition: 0.4s;
+        }
+
+        .sidebar {
+            height: 100%;
+            width: 300px;
+            position: fixed;
+            z-index: 999;
+            top: 0;
+            left: -300px;
+            background-color: var(--menu-bg);
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 100px;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+        }
+
+        .sidebar a {
+            padding: 15px 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: #f1f1f1;
+            display: block;
+            transition: 0.3s;
+            font-family: var(--font-main);
+            border-bottom: 1px solid #333;
+        }
+
+        .sidebar a:hover {
+            color: var(--bg-color);
+            background-color: var(--accent-color);
+            padding-left: 40px;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .burger-menu.open .burger-line:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        .burger-menu.open .burger-line:nth-child(2) {
+            opacity: 0;
+        }
+        .burger-menu.open .burger-line:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+
+        /* --- HEADER FULL SCREEN --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: var(--font-main);
+            font-size: 6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            letter-spacing: -2px;
+        }
+
+        header p {
+            font-size: 1.8rem;
+            font-weight: 300;
+            max-width: 700px;
+            border-top: 2px solid white;
+            border-bottom: 2px solid white;
+            padding: 15px 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* --- RESTUL DESIGNULUI --- */
+        section { padding: 100px 10%; }
+
+        h2 {
+            font-family: var(--font-main);
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 15px auto 0;
+        }
+
+        .context-box {
+            background: white;
+            padding: 50px;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            font-size: 1.2rem;
+            line-height: 2;
+        }
+
+        .poets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .poet-card {
+            background: white;
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .poet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(138, 28, 28, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        .poet-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 25px;
+            border-radius: 3px;
+            filter: sepia(20%) contrast(1.1);
+            transition: filter 0.4s ease;
+            cursor: pointer; 
+        }
+
+        .poet-card:hover .poet-image {
+            filter: sepia(0%) contrast(1);
+        }
+
+        .poet-name {
+            font-family: var(--font-main);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .poet-tag {
+            align-self: flex-start;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        /* --- BUTON WIKIPEDIA --- */
+        .wiki-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: background 0.3s ease, transform 0.2s;
+            align-self: flex-start; 
+        }
+
+        .wiki-btn:hover {
+            background-color: #5a1212; 
+            transform: translateY(-2px);
+        }
+
+        .verse-section {
+            background-color: #222;
+            color: #f9f7f1;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        /* --- MODIFICARE FONT CALIGRAFIC --- */
+        .verse {
+            font-family: var(--font-script); /* Folosim fontul caligrafic */
+            font-weight: 400; /* Fonturile caligrafice nu au nevoie de bold */
+            font-size: 3.5rem; /* Mai mare pentru ca e scris de mana */
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .verse-author {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #aaa;
+            font-family: var(--font-body); /* Autorul ramane cu font normal */
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            background-color: #111;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5rem; }
+            section { padding: 60px 5%; }
+            .sidebar { width: 100%; left: -100%; }
+            .verse { font-size: 2.5rem; } /* Mai mic pe mobil */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="burger-menu" onclick="toggleMenu()">
+        <div class="burger-line"></div>
+        <div class="burger-line"></div>
+        <div class="burger-line"></div>
+    </div>
+
+    <nav id="sidebar" class="sidebar">
+        <a href="#intro" onclick="toggleMenu()">Contextul Literar</a>
+        <a href="#poeti" onclick="toggleMenu()">Marii Creatori</a>
+        <a href="#caracteristici" onclick="toggleMenu()">Trăsături</a>
+    </nav>
+
+    <header>
+        <h1>Modernismul</h1>
+        <p>Sincronism • Inovație • Metaforă</p>
+    </header>
+
+    <section id="intro">
+        <h2>Contextul Literar</h2>
+        <div class="context-box">
+            <p>Modernismul românesc a fost o perioadă cu o activitate creativă mare, care s-a dezvoltat în special în timpul așa-numitei perioade dintre cele două războaie. Sub influența teoriei sincronismului, introdusă de criticul Eugen Lovinescu și promovată prin cenaclul și revista Sburătorul, literatura română a revenit la distanța față de Occident. Se trece de la o poezie care descrie lucrurile la o poezie care exprimă gândurile, privirea personală și folosește un limbaj actualizat.<br><br>Această nouă direcție reprezintă o schimbare față de tradiția rurală, concentrându-se mai mult pe lumea orașului și pe mintea complexă a oamenilor de azi. Prin folosirea metaforelor surprinzătoare, a neclarităților și a unor modele de rime inovatoare, scriitorii moderni transformă procesul de scriere într-un mod de a înțelege adânc, într-un mod filozofic, existența, valorificând libertatea estetică și autenticitatea sentimentelor interioare.</p>
+        </div>
+    </section>
+
+    <section id="poeti">
+        <h2>Marii Creatori</h2>
+        <div class="poets-grid">
+            
+            <article class="poet-card">
+                <a href="https://ro.wikipedia.org/wiki/Tudor_Arghezi" target="_blank">
+                    <img src="arghezi.jpeg" alt="Tudor Arghezi" class="poet-image">
+                </a>
+                <span class="poet-tag">Estetica Urâtului</span>
+                <h3 class="poet-name">Tudor Arghezi</h3>
+                <p>Arghezi revoluționează limbajul poetic. El demonstrează că arta poate fi creată din "bube, mucegaiuri și noroi". Volumul său de debut, <em>Cuvinte potrivite</em>, este un moment crucial.</p>
+                <br>
+                <strong>Opere cheie:</strong> <em>Testament, Flori de mucigai.</em>
+                <a href="https://ro.wikipedia.org/wiki/Tudor_Arghezi" target="_blank" class="wiki-btn">Wikipedia</a>
+            </article>
+
+            <article class="poet-card">
+                <a href="https://ro.wikipedia.org/wiki/Lucian_Blaga" target="_blank">
+                    <img src="lucian.jpeg" alt="Lucian Blaga" class="poet-image">
+                </a>
+                <span class="poet-tag">Expresionism</span>
+                <h3 class="poet-name">Lucian Blaga</h3>
+                <p>Creatorul unui sistem filozofic original, Blaga aduce în poezie misterul și neliniștea metafizică. Poezia sa este o căutare a luminii și o încercare de a proteja misterele universului.</p>
+                <br>
+                <strong>Opere cheie:</strong> <em>Eu nu strivesc corola de minuni a lumii.</em>
+                <a href="https://ro.wikipedia.org/wiki/Lucian_Blaga" target="_blank" class="wiki-btn">Wikipedia</a>
+            </article>
+
+            <article class="poet-card">
+                <a href="https://ro.wikipedia.org/wiki/Ion_Barbu" target="_blank">
+                    <img src="barbu.jpeg" alt="Ion Barbu" class="poet-image">
+                </a>
+                <span class="poet-tag">Hermetism</span>
+                <h3 class="poet-name">Ion Barbu</h3>
+                <p>Matematician și poet, Barbu duce modernismul spre abstractizare extremă. Pentru el, poezia este "un joc secund", o lume purificată, o geometrie a spiritului.</p>
+                <br>
+                <strong>Opere cheie:</strong> <em>Riga Crypto și lapona Enigel, Joc secund.</em>
+                <a href="https://ro.wikipedia.org/wiki/Ion_Barbu" target="_blank" class="wiki-btn">Wikipedia</a>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="verse-section">
+        <div class="verse">
+            "Din bube, mucegaiuri și noroi<br>
+            Iscat-am frumuseți și prețuri noi."
+        </div>
+        <div class="verse-author">— Tudor Arghezi</div>
+    </section>
+
+    <section id="caracteristici">
+        <h2>Trăsături Definitorii</h2>
+        <ul style="list-style: none; padding-left: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <li style="padding: 20px; background: white; border-bottom: 2px solid var(--accent-color);"><strong>Intelectualizarea emoției:</strong> Sentimentele sunt filtrate prin gândire.</li>
+            <li style="padding: 20px; background: white; border-bottom: 2px solid var(--accent-color);"><strong>Limbajul șocant:</strong> Se folosesc termeni argotici, religioși sau neologici.</li>
+            <li style="padding: 20px; background: white; border-bottom: 2px solid var(--accent-color);"><strong>Ambiguitate:</strong> Poezia are multiple sensuri, fiind deschisă interpretării.</li>
+            <li style="padding: 20px; background: white; border-bottom: 2px solid var(--accent-color);"><strong>Versul liber:</strong> Se renunță adesea la rima și ritmul clasic.</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Patrick Lazar</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            var sidebar = document.getElementById("sidebar");
+            var burger = document.querySelector(".burger-menu");
+            
+            sidebar.classList.toggle("active");
+            burger.classList.toggle("open");
+        }
+    </script>
+
+</body>
+</html>
